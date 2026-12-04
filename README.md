@@ -1,5 +1,29 @@
 # Welcome to your Expo app 👋
 
+## Authentication API
+
+The mobile registration and login screens call a REST API.
+
+```bash
+EXPO_PUBLIC_API_URL=http://localhost:3000 npx expo start
+```
+
+The default API URL is `http://localhost:3000`. Registration uses
+`POST /api/auth/register` with `{ "name", "email", "password" }`, and login uses
+`POST /api/auth/login` with `{ "email", "password" }`. Successful responses may
+return `token`, `accessToken`, or `access_token` and an optional `user` object.
+
+## PostgreSQL
+
+Set `DATABASE_URL` in the server environment. The default local value is:
+
+```bash
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/mirex
+```
+
+The Expo API routes create the `users` and `sessions` tables automatically on
+first use. Copy `.env.example` to `.env` for local development.
+
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
 ## Get started
